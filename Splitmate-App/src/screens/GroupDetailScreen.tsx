@@ -296,7 +296,7 @@ export function GroupDetailScreen({ navigation, route }: Props) {
               returnKeyType="search"
             />
             {searching ? <ActivityIndicator color={colors.primary} /> : expenseSearch ? (
-              <Pressable accessibilityLabel="Clear search" hitSlop={8} onPress={clearExpenseSearch}><Icon name="close-outline" size={18} color={colors.muted} /></Pressable>
+              <Pressable accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={8} onPress={clearExpenseSearch}><Icon name="close-outline" size={18} color={colors.muted} /></Pressable>
             ) : null}
           </View>
 
@@ -335,12 +335,12 @@ export function GroupDetailScreen({ navigation, route }: Props) {
                   ))}
                   <View style={styles.iconActionRow}>
                     {expense.receipt_url ? (
-                      <Pressable hitSlop={8} accessibilityLabel="Open receipt" onPress={() => Linking.openURL(api.resolveUrl(expense.receipt_url || ''))} style={styles.iconButton}><Icon name="receipt-outline" size={20} color={colors.primaryDark} /></Pressable>
+                      <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel="Open receipt" onPress={() => Linking.openURL(api.resolveUrl(expense.receipt_url || ''))} style={styles.iconButton}><Icon name="receipt-outline" size={20} color={colors.primaryDark} /></Pressable>
                     ) : null}
                     {expense.paid_by_id === detail.current_user_id || isAdmin ? (
                       <>
-                        <Pressable hitSlop={8} accessibilityLabel={`Edit ${expense.description}`} onPress={() => editExpense(expense)} style={styles.iconButton}><Icon name="pencil-outline" size={20} color={colors.primaryDark} /></Pressable>
-                        <Pressable hitSlop={8} accessibilityLabel={`Delete ${expense.description}`} onPress={() => confirmDeleteExpense(expense)} style={styles.iconButton}><Icon name="trash-outline" size={20} color={colors.danger} /></Pressable>
+                        <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel={`Edit ${expense.description}`} onPress={() => editExpense(expense)} style={styles.iconButton}><Icon name="pencil-outline" size={20} color={colors.primaryDark} /></Pressable>
+                        <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel={`Delete ${expense.description}`} onPress={() => confirmDeleteExpense(expense)} style={styles.iconButton}><Icon name="trash-outline" size={20} color={colors.danger} /></Pressable>
                       </>
                     ) : null}
                   </View>
@@ -351,8 +351,8 @@ export function GroupDetailScreen({ navigation, route }: Props) {
           )}
 
           <View style={styles.footerLinks}>
-            <Pressable onPress={shareActivityCsv} disabled={exportingCsv}><Text style={styles.link}>{exportingCsv ? 'Preparing...' : 'Share as CSV'}</Text></Pressable>
-            {isAdmin ? <Pressable onPress={clearRecentExpenses}><Text style={[styles.link, styles.dangerLink]}>Clear recent</Text></Pressable> : null}
+            <Pressable accessibilityRole="button" onPress={shareActivityCsv} disabled={exportingCsv}><Text style={styles.link}>{exportingCsv ? 'Preparing...' : 'Share as CSV'}</Text></Pressable>
+            {isAdmin ? <Pressable accessibilityRole="button" onPress={clearRecentExpenses}><Text style={[styles.link, styles.dangerLink]}>Clear recent</Text></Pressable> : null}
           </View>
         </>
       ) : null}
