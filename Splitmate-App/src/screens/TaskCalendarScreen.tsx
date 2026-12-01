@@ -81,11 +81,11 @@ export function TaskCalendarScreen({ route }: Props) {
     <Screen>
       <Card>
         <View style={styles.calendarHeader}>
-          <Pressable hitSlop={8} accessibilityLabel="Previous month" onPress={() => setMonth(current => new Date(current.getFullYear(), current.getMonth() - 1, 1))} style={styles.iconButton}>
+          <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel="Previous month" onPress={() => setMonth(current => new Date(current.getFullYear(), current.getMonth() - 1, 1))} style={styles.iconButton}>
             <Icon name="chevron-back" size={22} color={colors.primaryDark} />
           </Pressable>
           <Text style={styles.monthTitle}>{month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</Text>
-          <Pressable hitSlop={8} accessibilityLabel="Next month" onPress={() => setMonth(current => new Date(current.getFullYear(), current.getMonth() + 1, 1))} style={styles.iconButton}>
+          <Pressable hitSlop={8} accessibilityRole="button" accessibilityLabel="Next month" onPress={() => setMonth(current => new Date(current.getFullYear(), current.getMonth() + 1, 1))} style={styles.iconButton}>
             <Icon name="chevron-forward" size={22} color={colors.primaryDark} />
           </Pressable>
         </View>
@@ -95,8 +95,17 @@ export function TaskCalendarScreen({ route }: Props) {
           ))}
           {calendar.map(cell => {
             const overdue = cell.tasks.some(task => task.is_overdue);
+            const count = cell.tasks.length;
+            const cellLabel = cell.day
+              ? `${cell.day}${count ? `, ${count} ${count === 1 ? 'task' : 'tasks'}` : ''}${overdue ? ', overdue' : ''}`
+              : undefined;
             return (
-              <View key={cell.key} style={[styles.dayCell, styles.dateCell, cell.tasks.length ? styles.hasTasks : null, overdue ? styles.overdue : null]}>
+              <View
+                key={cell.key}
+                accessible={!!cell.day}
+                accessibilityLabel={cellLabel}
+                style={[styles.dayCell, styles.dateCell, cell.tasks.length ? styles.hasTasks : null, overdue ? styles.overdue : null]}
+              >
                 {cell.day ? <Text style={styles.dayNumber}>{cell.day}</Text> : null}
                 {cell.tasks.length ? <Text style={styles.taskCount}>{cell.tasks.length}</Text> : null}
               </View>
