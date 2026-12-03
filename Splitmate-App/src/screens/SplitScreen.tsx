@@ -161,7 +161,7 @@ export function SplitScreen({ navigation }: Props) {
         const positive = person.net > 0;
         return (
           <Card key={person.user_id} style={styles.personCard}>
-            <Pressable style={styles.personRow} onPress={() => handlePersonPress(person)}>
+            <Pressable style={styles.personRow} accessibilityRole="button" onPress={() => handlePersonPress(person)}>
               <View style={styles.personAvatar}>
                 <Text style={styles.personAvatarText}>{person.name.slice(0, 1).toUpperCase()}</Text>
               </View>
@@ -191,6 +191,7 @@ export function SplitScreen({ navigation }: Props) {
                   <Pressable
                     key={group.group_id}
                     style={styles.breakdownRow}
+                    accessibilityRole="button"
                     onPress={() => openGroup(group.group_id, group.group_name)}
                   >
                     <Text style={styles.breakdownName}>{group.group_name}</Text>
