@@ -359,7 +359,7 @@ export function GroupSettingsScreen({ navigation, route }: Props) {
               {member.id === detail.group.admin_id ? (
                 <Text style={styles.adminLabel}>Admin</Text>
               ) : isAdmin ? (
-                <Pressable accessibilityLabel={`Remove ${member.full_name}`} onPress={() => removeMember(member)} style={styles.iconButton}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${member.full_name}`} onPress={() => removeMember(member)} style={styles.iconButton}>
                   <Icon name="trash-outline" size={20} color={colors.danger} />
                 </Pressable>
               ) : null}
