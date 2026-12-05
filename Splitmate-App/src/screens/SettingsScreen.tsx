@@ -133,7 +133,9 @@ export function SettingsScreen({ navigation }: Props) {
             return (
               <Pressable
                 key={key}
+                accessibilityRole="button"
                 accessibilityLabel={`${preset.label} theme`}
+                accessibilityState={{ selected: active }}
                 onPress={() => theme.setAccent(key)}
                 style={styles.swatchItem}
               >
