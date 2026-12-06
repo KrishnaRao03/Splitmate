@@ -210,7 +210,7 @@ export function ProfileScreen({ navigation }: Props) {
   function sectionRow(section: OpenSection, icon: IconName, title: string, subtitle?: string) {
     const open = openSection === section;
     return (
-      <Pressable onPress={() => toggle(section)} style={styles.navRow} accessibilityState={{ expanded: open }}>
+      <Pressable onPress={() => toggle(section)} style={styles.navRow} accessibilityRole="button" accessibilityState={{ expanded: open }}>
         <Icon name={icon} size={20} color={colors.primary} />
         <View style={styles.identityMain}>
           <Text style={styles.navTitle}>{title}</Text>
@@ -223,7 +223,7 @@ export function ProfileScreen({ navigation }: Props) {
 
   function linkRow(icon: IconName, title: string, onPress: () => void) {
     return (
-      <Pressable onPress={onPress} style={styles.navRow}>
+      <Pressable onPress={onPress} style={styles.navRow} accessibilityRole="button">
         <Icon name={icon} size={20} color={colors.primary} />
         <Text style={[styles.navTitle, styles.identityMain]}>{title}</Text>
         <Icon name="chevron-forward" size={18} color={colors.muted} />
@@ -342,7 +342,7 @@ export function ProfileScreen({ navigation }: Props) {
               </View>
             ))}
 
-            <Pressable onPress={() => toggle('rewards')} style={styles.inlineToggle}>
+            <Pressable onPress={() => toggle('rewards')} style={styles.inlineToggle} accessibilityRole="button" accessibilityState={{ expanded: openSection === 'rewards' }}>
               <Text style={styles.status}>{openSection === 'rewards' ? 'Hide how to earn and history' : 'How to earn points'}</Text>
               <Icon name={openSection === 'rewards' ? 'chevron-up' : 'chevron-down'} size={16} color={colors.primary} />
             </Pressable>

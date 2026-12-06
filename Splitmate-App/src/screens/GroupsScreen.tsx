@@ -62,6 +62,7 @@ export function GroupsScreen({ navigation }: Props) {
       {groups.length ? groups.map(group => (
         <Pressable
           key={group.id}
+          accessibilityRole="button"
           onPress={() => navigation.navigate('GroupDetail', { groupId: group.id, groupName: group.name })}
         >
           <Card style={styles.groupCard}>
