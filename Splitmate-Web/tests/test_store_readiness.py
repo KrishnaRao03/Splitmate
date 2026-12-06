@@ -1,5 +1,6 @@
 """Things both app stores check: in-app account deletion, a privacy policy and a deletion page."""
 import unittest
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from app import create_app, db
@@ -69,6 +70,23 @@ class StoreReadinessTests(unittest.TestCase):
         response = self.delete()
         self.assertEqual(response.status_code, 409)
         self.assertIn('Cancel Splitmate Pro', response.get_json()['error'])
+
+    def test_missing_password_asks_for_it(self):
+        response = self.delete('')
+        self.assertEqual(response.status_code, 403)
+        self.assertIn('Enter your current password', response.get_json()['error'])
+        self.assertIsNotNone(db.session.get(User, self.user.id))
+
+    def test_paid_pro_already_set_to_cancel_can_delete(self):
+        self.user.membership_plan, self.user.membership_status = 'pro', 'active'
+        self.user.membership_cancel_at_period_end = True
+        db.session.commit()
+        self.assertEqual(self.delete().status_code, 200)
+
+    def test_pro_bought_with_points_does_not_block_deletion(self):
+        self.user.points_pro_until = datetime.utcnow() + timedelta(days=30)
+        db.session.commit()
+        self.assertEqual(self.delete().status_code, 200)
 
     def test_admin_cannot_delete_themselves(self):
         boss = self.make_user('boss@example.com', 'Boss')
