@@ -28,6 +28,7 @@ export function GroceryComparisonView({ comparison }: { comparison: GroceryCompa
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`${open ? 'Hide' : 'Show'} items at ${store.store_name}`}
+              accessibilityState={{ expanded: !!open }}
               onPress={() => setExpandedStores(current => ({ ...current, [store.rank]: !current[store.rank] }))}
               style={styles.rowBetween}
             >
