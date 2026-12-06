@@ -14,7 +14,7 @@ import { configureNotifications, scheduleTaskReminders } from '@/services/notifi
 import { useAuth } from '@/state/AuthContext';
 import { colors, fonts, radius, spacing } from '@/theme/colors';
 import { typography } from '@/theme/typography';
-import { formatDateTime } from '@/utils/dates';
+import { formatDate, formatDateTime } from '@/utils/dates';
 import { formatMoney } from '@/utils/money';
 import { notify } from '@/state/UndoToast';
 import { takeLaunchLink } from '@/utils/launchLinks';
@@ -197,6 +197,23 @@ export function HomeScreen({ navigation }: Props) {
           <Icon name="chevron-forward" size={16} color={colors.muted} />
         </Pressable>
       ) : null}
+
+      <View style={styles.section}>
+        <SectionTitle title="Recent expenses" action={dashboard.recent_expenses.length ? 'View all' : undefined} onAction={() => navigation.navigate('AllExpenses')} />
+        {dashboard.recent_expenses.length ? (
+          <View>
+            {dashboard.recent_expenses.slice(0, 3).map(expense => (
+              <Pressable key={expense.id} accessibilityRole="button" onPress={() => navigation.navigate('GroupDetail', { groupId: expense.group_id, groupName: expense.group_name })} style={styles.line}>
+                <View style={styles.flex}>
+                  <Text style={styles.lineTitle} numberOfLines={1}>{expense.description}</Text>
+                  <Text style={styles.rowMeta} numberOfLines={1}>{expense.group_name} · {expense.paid_by} paid{expense.date ? ` · ${formatDate(expense.date)}` : ''}</Text>
+                </View>
+                <Text style={styles.lineAmount}>{plain(expense.amount)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : <Text style={styles.rowMeta}>No expenses yet. Split a bill to see it here.</Text>}
+      </View>
 
       <View style={styles.section}>
         <SectionTitle title="Groups" action={groups.length ? 'See all' : 'New group'} onAction={() => navigation.navigate(groups.length ? 'Groups' : 'CreateGroup')} />

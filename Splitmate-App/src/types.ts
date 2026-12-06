@@ -223,6 +223,15 @@ export type GroupActivity = {
   analytics: Analytics;
 };
 
+/** One group's expenses on the All expenses page (newest first). */
+export type GroupExpenses = {
+  group_id: number;
+  group_name: string;
+  currency: string;
+  total: number;
+  expenses: Expense[];
+};
+
 export type Dashboard = {
   groups: Group[];
   monthly_spending: Array<{ group_id: number; group: string; total: number }>;
@@ -462,6 +471,8 @@ export type RootStackParamList = {
   Insights: { groupId: number; groupName: string; members: GroupMember[]; categories: string[] };
   /** All of your spending breakdowns (by category, group, payer), from Home's "View all". */
   SpendingInsights: undefined;
+  /** Every expense you share in, one section per group, from Home's Recent expenses "View all". */
+  AllExpenses: undefined;
   TaskCalendar: { groupId: number; groupName: string };
   Settings: undefined;
   Membership: undefined;

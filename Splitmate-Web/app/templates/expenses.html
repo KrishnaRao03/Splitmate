@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}All expenses - Splitmate{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>All expenses</h1>
+    <p><a href="{{ url_for('main.home') }}">Back to dashboard</a></p>
+</div>
+
+{% for section in sections %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ section.group.name }}</h2>
+        <span class="badge">{{ section.expenses|length }} {{ 'expense' if section.expenses|length == 1 else 'expenses' }} &bull; {{ section.total|money }}</span>
+    </div>
+    <div class="card-body">
+        <div class="activity-list">
+            {% for expense in section.expenses %}
+            <div class="activity-item">
+                <div class="activity-content">
+                    <span class="activity-title">{{ expense.description }}</span>
+                    <span class="activity-meta">{{ expense.added_by.name }} paid{% if expense.date %} &bull; {{ expense.date.strftime('%b ') ~ expense.date.day ~ expense.date.strftime(', %Y') }}{% endif %}</span>
+                </div>
+                <span class="activity-amount">{{ expense.amount|money }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body">
+        <p class="empty-state">No expenses yet. Split a bill to see it here.</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

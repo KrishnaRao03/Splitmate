@@ -22,6 +22,30 @@
     </dl>
 </div>
 
+<div class="card" id="recent-expenses">
+    <div class="card-header">
+        <h2>Recent expenses</h2>
+        {% if recent_expenses %}<a class="btn btn-text-action btn-sm" href="{{ url_for('main.all_expenses') }}">View all</a>{% endif %}
+    </div>
+    <div class="card-body">
+        {% if recent_expenses %}
+        <div class="activity-list">
+            {% for expense in recent_expenses %}
+            <div class="activity-item">
+                <div class="activity-content">
+                    <span class="activity-title">{{ expense.description }}</span>
+                    <span class="activity-meta">{{ expense.group.name }} &bull; {{ expense.added_by.name }} paid{% if expense.date %} &bull; {{ expense.date.strftime('%b ') ~ expense.date.day }}{% endif %}</span>
+                </div>
+                <span class="activity-amount">{{ expense.amount|money }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">No expenses yet. Split a bill to see it here.</p>
+        {% endif %}
+    </div>
+</div>
+
 <div class="content-grid">
     <div class="card">
         <div class="card-header">
