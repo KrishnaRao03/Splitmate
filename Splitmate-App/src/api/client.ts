@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import type {
+  GroupExpenses,
   AuthResponse,
   Dashboard,
   DefaultSplit,
@@ -243,6 +244,10 @@ export class SplitmateApi {
 
   dashboard() {
     return this.request<Dashboard>('/dashboard');
+  }
+
+  allExpenses() {
+    return this.request<GroupExpenses[]>('/expenses');
   }
 
   groups() {

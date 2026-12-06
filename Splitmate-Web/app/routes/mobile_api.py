@@ -1082,6 +1082,27 @@ def register_device():
     return jsonify({'registered': True})
 
 
+@mobile_api_bp.route('/expenses')
+@mobile_login_required
+def all_expenses():
+    """Every expense you can see, in one section per group (A to Z), newest first inside each."""
+    user = request.mobile_user
+    sections = []
+    for group in sorted(user.groups.all(), key=lambda item: item.name.lower()):
+        expenses = visible_expenses(Expense.query.filter_by(group_id=group.id), user).order_by(Expense.date.desc()).all()
+        if not expenses:
+            continue
+        nicknames = member_nickname_rows(group.id)
+        sections.append({
+            'group_id': group.id,
+            'group_name': group.name,
+            'currency': group.currency or 'CAD',
+            'total': round(sum(expense.amount for expense in expenses), 2),
+            'expenses': [expense_payload(expense, nicknames) for expense in expenses],
+        })
+    return jsonify(sections)
+
+
 @mobile_api_bp.route('/dashboard')
 @mobile_login_required
 def dashboard():

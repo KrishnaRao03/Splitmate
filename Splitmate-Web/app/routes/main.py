@@ -330,6 +330,12 @@ def home():
 
     spending_insights = _spending_insights(groups)
 
+    # The three newest expenses you can see, across all your groups.
+    group_ids = [group.id for group in groups]
+    recent_expenses = visible_expenses(
+        Expense.query.filter(Expense.group_id.in_(group_ids)), current_user
+    ).order_by(Expense.date.desc()).limit(3).all() if group_ids else []
+
     # JSON-safe group data for Manage modal (prevents "User is not JSON serializable")
     groups_json = [
         {
@@ -349,7 +355,8 @@ def home():
         monthly_spending=monthly_spending,
         total_owed_to_user=total_owed_to_user,
         total_user_owes=total_user_owes,
-        spending_insights=spending_insights
+        spending_insights=spending_insights,
+        recent_expenses=recent_expenses
     )
 
 @main_bp.route('/insights')
@@ -357,6 +364,18 @@ def home():
 def insights():
     """Every spending breakdown, opened from "View all" on the dashboard."""
     return render_template('insights.html', spending_insights=_spending_insights(current_user.groups.all()))
+
+
+@main_bp.route('/expenses')
+@login_required
+def all_expenses():
+    """Every expense you can see, one section per group (A to Z), opened from "View all" on the dashboard."""
+    sections = []
+    for group in sorted(current_user.groups.all(), key=lambda item: item.name.lower()):
+        expenses = visible_expenses(Expense.query.filter_by(group_id=group.id), current_user).order_by(Expense.date.desc()).all()
+        if expenses:
+            sections.append({'group': group, 'expenses': expenses, 'total': sum(expense.amount for expense in expenses)})
+    return render_template('expenses.html', sections=sections)
 
 
 @main_bp.route('/profile', methods=['GET', 'POST'])

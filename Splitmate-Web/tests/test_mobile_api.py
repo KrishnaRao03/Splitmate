@@ -868,6 +868,32 @@ class MobileApiParityTests(unittest.TestCase):
                                    json={'friend_id': stranger_id})
         self.assertEqual(refused.status_code, 404)
 
+    def test_all_expenses_are_grouped_by_group_a_to_z_newest_first(self):
+        with self.app.app_context():
+            admin = db.session.get(User, self.admin_id)
+            member = db.session.get(User, self.member_id)
+            flat = Group(name='Apartment', admin_id=admin.id)
+            flat.members.extend([admin, member])
+            empty = Group(name='Zoo trip', admin_id=admin.id)
+            empty.members.append(admin)
+            db.session.add_all([flat, empty])
+            db.session.flush()
+            now = datetime.utcnow()
+            for name, days_ago in (('Rent', 10), ('Internet', 1)):
+                db.session.add(Expense(description=name, amount=100, group_id=flat.id, paid_by_id=admin.id,
+                                       date=now - timedelta(days=days_ago)))
+            # Not shared with the admin, so it must not show up for them.
+            db.session.add(Expense(description='Secret', amount=5, group_id=flat.id, paid_by_id=member.id))
+            db.session.commit()
+
+        response = self.client.get('/api/mobile/expenses', headers=self.headers)
+        self.assertEqual(response.status_code, 200)
+        sections = response.get_json()
+        self.assertEqual([section['group_name'] for section in sections], ['Apartment', 'Parity Group'])
+        self.assertEqual([item['description'] for item in sections[0]['expenses']], ['Internet', 'Rent'])
+        self.assertEqual(sections[0]['total'], 200)
+        self.assertEqual([item['description'] for item in sections[1]['expenses']], ['Dinner'])
+
     def test_expenses_are_only_shown_to_the_payer_and_people_in_the_split(self):
         with self.app.app_context():
             third = User(email='third@example.com', name='Third', is_email_verified=True)

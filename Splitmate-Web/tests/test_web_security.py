@@ -135,3 +135,25 @@ class DashboardInsightsTests(WebSecurityTests):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WebExpensesTests(WebSecurityTests):
+    def test_home_shows_recent_expenses_and_all_expenses_lists_them_by_group(self):
+        with self.app.app_context():
+            admin = User.query.filter_by(email='admin@example.com').first()
+            other = Group(name='Another group', admin_id=admin.id)
+            other.members.append(admin)
+            db.session.add(other)
+            db.session.flush()
+            db.session.add(Expense(description='Taxi', amount=12, group_id=other.id, paid_by_id=admin.id))
+            db.session.commit()
+        self.login('admin@example.com')
+
+        home = self.client.get('/').get_data(as_text=True)
+        self.assertIn('Recent expenses', home)
+        self.assertIn('Taxi', home)
+        self.assertIn('Dinner', home)
+
+        page = self.client.get('/expenses').get_data(as_text=True)
+        self.assertLess(page.index('Another group'), page.index('Flat'))
+        self.assertLess(page.index('Taxi'), page.index('Dinner'))
