@@ -227,7 +227,7 @@ function GroupSettleUp({ groupId }: { groupId: number }) {
                 {items.map(item => <ItemRow key={`${item.theyOwe}-${item.split_id}`} item={item} theyOwe={item.theyOwe} name={person.name} money={money} />)}
               </View>
             ) : (
-              <Pressable onPress={() => setOpenPerson(person.user_id)}><Text style={styles.link}>Show what's unsettled</Text></Pressable>
+              <Pressable accessibilityRole="button" onPress={() => setOpenPerson(person.user_id)}><Text style={styles.link}>Show what's unsettled</Text></Pressable>
             )}
 
             <View style={[styles.buttons, person.they_owe > 0 && person.you_owe > 0 && styles.stacked]}>
@@ -251,7 +251,7 @@ function GroupSettleUp({ groupId }: { groupId: number }) {
               ) : request.request_status === 'pending' ? (
                 <Text style={styles.muted}>You asked {person.name} to pay. Waiting for them.</Text>
               ) : (
-                <Pressable onPress={() => run(`req-${person.user_id}`, () => api.requestMoney(groupId, person.user_id), 'Could not send request', `Asked ${person.name} to pay`)}>
+                <Pressable accessibilityRole="button" onPress={() => run(`req-${person.user_id}`, () => api.requestMoney(groupId, person.user_id), 'Could not send request', `Asked ${person.name} to pay`)}>
                   <Text style={styles.link}>{`Ask ${person.name} to pay ${money(request.amount)}`}</Text>
                 </Pressable>
               )
@@ -322,7 +322,7 @@ function PaymentRow({ payment, money, divider, onCancel }: { payment: Payment; m
       <View style={styles.grow}>
         <Text style={styles.itemTitle}>{payment.payer} paid {payment.receiver}</Text>
         <Text style={styles.muted}>{formatDate(payment.date)} · {payment.status_label}{payment.reward_points_awarded ? ` · +${payment.reward_points_awarded} pts` : ''}</Text>
-        {onCancel ? <Pressable onPress={onCancel}><Text style={styles.link}>Cancel</Text></Pressable> : null}
+        {onCancel ? <Pressable accessibilityRole="button" onPress={onCancel}><Text style={styles.link}>Cancel</Text></Pressable> : null}
       </View>
       <Text style={styles.itemAmount}>{money(payment.amount)}</Text>
     </View>
