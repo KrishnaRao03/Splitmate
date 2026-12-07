@@ -65,6 +65,7 @@ export function InteracShortcut({ mode, person, email, masked, amountText, amoun
       {rows.map(([label, shown, what]) => (
         <Pressable
           key={label}
+          accessibilityRole="button"
           style={styles.row}
           accessibilityLabel={`Copy ${what.toLowerCase()}`}
           onPress={() => copy(label === 'Amount' ? amountText : label === 'Email' ? email : shown, what)}
