@@ -335,11 +335,13 @@ export function AddExpenseScreen({ navigation, route }: Props) {
               {item.quantity > 1 ? <Text style={styles.itemQuantity}>{item.quantity}×</Text> : null}
               <TextInput
                 style={[styles.itemInput, styles.itemName, !item.keep && styles.itemOff]}
+                accessibilityLabel="Item name"
                 value={item.name}
                 onChangeText={name => updateItem(item.key, { name })}
               />
               <TextInput
                 style={[styles.itemInput, styles.itemPrice, !item.keep && styles.itemOff]}
+                accessibilityLabel={`Price of ${item.name}`}
                 value={item.price}
                 onChangeText={price => updateItem(item.key, { price })}
                 keyboardType="decimal-pad"
@@ -391,7 +393,7 @@ export function AddExpenseScreen({ navigation, route }: Props) {
               );
             })}
             {!everyoneSelected ? (
-              <Pressable onPress={() => setSelectedIds(new Set(members.map(member => member.id)))} hitSlop={8}>
+              <Pressable accessibilityRole="button" onPress={() => setSelectedIds(new Set(members.map(member => member.id)))} hitSlop={8}>
                 <Text style={styles.link}>Include everyone</Text>
               </Pressable>
             ) : null}
