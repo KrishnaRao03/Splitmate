@@ -162,11 +162,11 @@ export function AuthScreen() {
         <Text style={styles.cardTitle}>{loginTabActive ? 'Welcome back' : 'Create your account'}</Text>
         {hasPendingInvite() ? <Text style={styles.notice}>Sign in or create an account, and we'll take you straight to your invite.</Text> : null}
 
-        <View style={styles.modeRow}>
-          <Pressable accessibilityRole="button" onPress={() => switchMode('login')} style={[styles.modeButton, loginTabActive && styles.modeActive]}>
+        <View accessibilityRole="tablist" style={styles.modeRow}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: loginTabActive }} onPress={() => switchMode('login')} style={[styles.modeButton, loginTabActive && styles.modeActive]}>
             <Text style={[styles.modeText, loginTabActive && styles.modeTextActive]}>Login</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => switchMode('register')} style={[styles.modeButton, registerTabActive && styles.modeActive]}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: registerTabActive }} onPress={() => switchMode('register')} style={[styles.modeButton, registerTabActive && styles.modeActive]}>
             <Text style={[styles.modeText, registerTabActive && styles.modeTextActive]}>Register</Text>
           </Pressable>
         </View>
