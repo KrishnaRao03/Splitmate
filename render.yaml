@@ -14,10 +14,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.7
+      # Postgres lives on Neon's free plan (Render's free database expires after 30 days).
+      # Paste Neon's connection string here in the Render dashboard.
       - key: DATABASE_URL
-        fromDatabase:
-          name: splitmate-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: FIELD_ENCRYPTION_KEY_SEED
@@ -76,7 +76,3 @@ services:
       - key: EXPO_PUBLIC_SPLITMATE_API_URL
         value: https://splitmate-web.onrender.com/api/mobile
 
-databases:
-  - name: splitmate-db
-    databaseName: splitmate
-    plan: free
