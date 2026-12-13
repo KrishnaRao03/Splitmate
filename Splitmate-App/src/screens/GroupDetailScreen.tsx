@@ -289,6 +289,7 @@ export function GroupDetailScreen({ navigation, route }: Props) {
             <TextInput
               style={styles.searchInput}
               placeholder="Search expenses"
+              accessibilityLabel="Search expenses"
               placeholderTextColor={colors.muted}
               value={expenseSearch}
               onChangeText={text => { setExpenseSearch(text); if (!text.trim()) { clearExpenseSearch(); } }}
