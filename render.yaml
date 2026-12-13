@@ -1,5 +1,5 @@
-# Render Blueprint: deploys the Flask backend (Splitmate-Web) with a PostgreSQL database,
-# plus a web build of the Expo app (Splitmate-App) that runs in a phone browser.
+# Render Blueprint: deploys the Flask backend (Splitmate-Web) and a web build of the Expo app
+# (Splitmate-App) that runs in a phone browser. The database is on Neon (see DATABASE_URL).
 # In Render: New > Blueprint > pick this repo. Fill in the "sync: false" values when asked.
 services:
   - type: web
@@ -14,10 +14,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.7
+      # The database lives on Neon's free plan, which doesn't expire (Render's free database
+      # is deleted after 30 days). Paste the Neon connection string here in Render.
       - key: DATABASE_URL
-        fromDatabase:
-          name: splitmate-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: FIELD_ENCRYPTION_KEY_SEED
@@ -75,8 +75,3 @@ services:
       # If Render gives the backend a different address, update this and redeploy.
       - key: EXPO_PUBLIC_SPLITMATE_API_URL
         value: https://splitmate-web.onrender.com/api/mobile
-
-databases:
-  - name: splitmate-db
-    databaseName: splitmate
-    plan: free
