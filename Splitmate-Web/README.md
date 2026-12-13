@@ -245,16 +245,19 @@ Accounts that belong to a group or have expenses, payments, notes or tasks can't
 
 ## Deploying to Render
 
-`render.yaml` at the repository root is a Render Blueprint for the backend and a PostgreSQL database.
+`render.yaml` at the repository root is a Render Blueprint for the backend. The PostgreSQL database is on [Neon](https://neon.com)'s free plan, which doesn't expire.
 
-1. In Render, choose **New > Blueprint** and pick this repository.
-2. Fill in the values it asks for: `MAIL_USERNAME`, `MAIL_PASSWORD`, `ADMIN_EMAILS` and, for receipt scanning, `GEMINI_API_KEY`.
-3. The Blueprint also deploys `splitmate-app`, a web build of the Expo app already pointed at the backend. Open it in a phone browser and use **Add to Home Screen**. If Render gives it an address other than `https://splitmate-app.onrender.com`, update `MOBILE_API_CORS_ORIGINS` in `render.yaml`.
-4. For native builds, point the app at the backend with `EXPO_PUBLIC_SPLITMATE_API_URL=https://<your-service>.onrender.com/api/mobile`.
+1. Create a free Neon project and copy its connection string.
+2. In Render, choose **New > Blueprint** and pick this repository.
+3. Fill in the values it asks for: `DATABASE_URL` (the Neon connection string), `MAIL_USERNAME`, `MAIL_PASSWORD`, `ADMIN_EMAILS` and, for receipt scanning, `GEMINI_API_KEY`.
+4. The Blueprint also deploys `splitmate-app`, a web build of the Expo app already pointed at the backend. Open it in a phone browser and use **Add to Home Screen**. If Render gives it an address other than `https://splitmate-app.onrender.com`, update `MOBILE_API_CORS_ORIGINS` in `render.yaml`.
+5. For native builds, point the app at the backend with `EXPO_PUBLIC_SPLITMATE_API_URL=https://<your-service>.onrender.com/api/mobile`.
 
 Render generates `SECRET_KEY` and `FIELD_ENCRYPTION_KEY_SEED`; the Fernet key for payment details is derived from the seed. Don't change the seed after launch, or stored payment details become unreadable. `TRUST_PROXY_HEADERS=true` makes rate limits use each client's real IP behind Render's proxy.
 
-Free-plan limits: the service sleeps after about 15 minutes idle (the first request then takes up to a minute), the free database expires after 30 days, and uploaded receipts are lost on each redeploy because the disk isn't persistent.
+To move data from one PostgreSQL database to another, run `python scripts/copy_database.py --from "<old URL>" --to "<new URL>"` from `Splitmate-Web` with its venv active. The new database must be empty; everything is copied in one transaction.
+
+Free-plan limits: the service sleeps after about 15 minutes idle (the first request then takes up to a minute), Neon's free database pauses after 5 minutes idle (it wakes in about a second) and holds 1 GB, and uploaded receipts are lost on each redeploy because the disk isn't persistent.
 
 ## Database
 

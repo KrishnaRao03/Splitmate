@@ -77,6 +77,8 @@ class Config:
     FIELD_ENCRYPTION_KEY = _field_encryption_key()
     SQLALCHEMY_DATABASE_URI = DATABASE_URL or 'sqlite:///splitmate.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    # Neon suspends an idle database and drops its connections; check a pooled one before using it.
+    SQLALCHEMY_ENGINE_OPTIONS = {'pool_pre_ping': True}
     # Uploads (receipts) are capped; bigger requests get a 413.
     MAX_CONTENT_LENGTH = 10 * 1024 * 1024
     # Set SECURE_COOKIES=true once the site is served over HTTPS.
