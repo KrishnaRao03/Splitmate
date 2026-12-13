@@ -85,7 +85,12 @@ export function HelpChatScreen() {
       >
         <Text style={styles.disclaimer}>Instant answers to common questions. This isn't a live person.</Text>
         {messages.map(message => (
-          <View key={message.id} style={[styles.bubble, message.role === 'user' ? styles.userBubble : styles.botBubble]}>
+          <View
+            key={message.id}
+            style={[styles.bubble, message.role === 'user' ? styles.userBubble : styles.botBubble]}
+            accessible
+            accessibilityLabel={`${message.role === 'user' ? 'You' : 'Splitmate help'}: ${message.text}`}
+          >
             <Text style={[styles.bubbleText, message.role === 'user' && styles.userText]}>{message.text}</Text>
           </View>
         ))}
@@ -96,6 +101,7 @@ export function HelpChatScreen() {
           onChangeText={setDraft}
           onSubmitEditing={send}
           placeholder="Ask about invites, splits, tasks..."
+          accessibilityLabel="Message to Splitmate help"
           placeholderTextColor={colors.placeholder}
           returnKeyType="send"
           style={styles.input}
