@@ -29,6 +29,9 @@ export function AppButton({ children, disabled, icon, loading, onPress, style, v
   return (
     <Pressable
       accessibilityRole="button"
+      // Keep the button's name while the spinner replaces its text, and say it is busy.
+      accessibilityLabel={typeof children === 'string' ? children : undefined}
+      accessibilityState={{ busy: !!loading, disabled: !!(disabled || loading) }}
       disabled={disabled || loading}
       onPress={onPress}
       style={({ pressed }) => [
