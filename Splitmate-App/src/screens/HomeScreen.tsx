@@ -12,7 +12,7 @@ import { Screen } from '@/components/Screen';
 import { ErrorState, LoadingState } from '@/components/States';
 import { configureNotifications, scheduleTaskReminders } from '@/services/notifications';
 import { useAuth } from '@/state/AuthContext';
-import { colors, fonts, radius, spacing } from '@/theme/colors';
+import { colors, fonts, spacing } from '@/theme/colors';
 import { typography } from '@/theme/typography';
 import { formatDateTime } from '@/utils/dates';
 import { formatMoney } from '@/utils/money';

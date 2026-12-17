@@ -9,7 +9,7 @@ import { ChoiceChips } from '@/components/ChoiceChips';
 import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
 import { useAuth } from '@/state/AuthContext';
-import { colors, spacing } from '@/theme/colors';
+import { colors } from '@/theme/colors';
 import { typography } from '@/theme/typography';
 import { notify } from '@/state/UndoToast';
 import type { RootStackParamList } from '@/types';
