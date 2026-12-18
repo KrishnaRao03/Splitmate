@@ -6,7 +6,7 @@ from unittest.mock import patch
 from app import create_app, db
 from app import billing
 from app.models import Group, Payment, PendingRegistration, Referral, RewardTransaction, User
-from app.rewards import award_referral_pro, award_settle, redeem
+from app.rewards import award_referral_join, award_referral_pro, award_settle, redeem, rewards_payload
 from app.routes.auth import complete_pending_registration
 from app.routes.mobile_api import mobile_token_for
 from tests.test_billing import BillingConfig
@@ -153,6 +153,29 @@ class PointsRewardsTests(unittest.TestCase):
         db.session.refresh(self.user)
         self.assertEqual(self.user.reward_points, 0)
         self.assertEqual(self.user.bonus_receipt_scans, 5)
+
+    def test_rewards_summary_hides_pro_time_that_has_run_out(self):
+        self.user.points_pro_until = datetime.utcnow() - timedelta(days=1)
+        self.assertIsNone(rewards_payload(self.user)['points_pro_until'])
+        later = datetime.utcnow() + timedelta(days=3)
+        self.user.points_pro_until = later
+        self.assertEqual(rewards_payload(self.user)['points_pro_until'], later.isoformat())
+
+    def test_inviting_yourself_earns_nothing(self):
+        self.user.referred_by_id = self.user.id
+        db.session.commit()
+        self.assertIsNone(award_referral_join(self.user))
+        self.assertEqual(self.user.reward_points or 0, 0)
+
+    def test_pausing_points_stops_all_earning(self):
+        self.friend.referred_by_id = self.user.id
+        db.session.commit()
+        with patch('app.rewards.POINTS_EARNING_PAUSED', True):
+            self.assertIsNone(award_referral_join(self.friend))
+            self.assertIsNone(award_referral_pro(self.friend))
+            self.assertIsNone(award_settle(self.payment()))
+        self.assertEqual(self.user.reward_points or 0, 0)
+        self.assertEqual(RewardTransaction.query.count(), 0)
 
 
 if __name__ == '__main__':
