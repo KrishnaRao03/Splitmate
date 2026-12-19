@@ -156,7 +156,7 @@ export function TasksScreen() {
               onChange={setGroupFilter}
             />
           ) : null}
-          <Pressable accessibilityRole="button" onPress={() => setShowCompleted(current => !current)} style={styles.completedToggle}>
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: showCompleted }} onPress={() => setShowCompleted(current => !current)} style={styles.completedToggle}>
             <Icon name={showCompleted ? 'checkbox' : 'square-outline'} size={20} color={colors.primary} />
             <Text style={styles.completedToggleLabel}>Show completed</Text>
           </Pressable>
