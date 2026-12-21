@@ -18,8 +18,9 @@ import { emailError, phoneError, suggestedEmail } from '@/utils/validation';
 import { POINTS } from '@/utils/points';
 import { sendTextInvite } from '@/utils/textInvite';
 
+/** The contacts typed in the box, each listed once so a repeat isn't counted as another person. */
 function splitContacts(value: string) {
-  return value.split(/[,;\n]+/).map(part => part.trim()).filter(Boolean);
+  return [...new Set(value.split(/[,;\n]+/).map(part => part.trim()).filter(Boolean))];
 }
 
 /** Why this contact can't be used, or '' when it looks like a real email or phone number. */
