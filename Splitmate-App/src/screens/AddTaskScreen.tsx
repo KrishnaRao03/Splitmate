@@ -99,6 +99,12 @@ export function AddTaskScreen({ navigation, route }: Props) {
       notify('Pick a reminder time', 'Choose when to be reminded, or pick another reminder option.');
       return;
     }
+    // Past reminders never go off. A repeating task keeps its reminder, because the next ones will.
+    const reminderPassed = reminder !== null && reminder.getTime() <= Date.now();
+    if (reminderPassed && recurrence === 'none') {
+      notify('Reminder time has passed', 'Pick a later reminder, or choose No reminder.');
+      return;
+    }
 
     setSaving(true);
     try {
@@ -112,7 +118,7 @@ export function AddTaskScreen({ navigation, route }: Props) {
         recurrence,
         assigned_to_id: assignedToId === ANYONE ? null : assignedToId
       });
-      notify('Task added', reminder ? `${title.trim()} is on the list, and you'll get a reminder.` : `${title.trim()} is on the list.`);
+      notify('Task added', reminder && !reminderPassed ? `${title.trim()} is on the list, and you'll get a reminder.` : `${title.trim()} is on the list.`);
       navigation.goBack();
     } catch (error) {
       notify('Could not add task', error instanceof Error ? error.message : 'Try again.');
