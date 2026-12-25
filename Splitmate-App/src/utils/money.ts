@@ -8,9 +8,12 @@ export function formatMoney(amount: number, currencyCode = 'CAD') {
   }
 }
 
-/** Parses user-typed money ("12", "12.5", "1,234.50"). Returns null when invalid. */
+/**
+ * Parses user-typed money ("12", "12.5", "1,234.50"). A comma before the last one or two digits is a
+ * decimal comma ("12,50" is 12.50), which is all some phone keypads offer. Returns null when invalid.
+ */
 export function parseAmount(input: string): number | null {
-  const cleaned = input.replace(/,/g, '').trim();
+  const cleaned = input.trim().replace(/,(\d{1,2})$/, '.$1').replace(/,/g, '');
   if (!/^\d*\.?\d+$|^\d+\.$/.test(cleaned)) {
     return null;
   }
