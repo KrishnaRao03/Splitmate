@@ -15,6 +15,9 @@ All notable changes to the mobile app. The format follows [Keep a Changelog](htt
 - Home rearranged: the People circles are gone (group balances stay in Groups). The shortcuts are now Groups, Split a bill, Settle up and Quick split (Scan receipt left Home; scanning stays in the Add expense form). Recent activity is gone from Home. Spending insights on Home keeps the four totals with a "View all" link beside the heading, which opens a new Spending insights page with By category, By group, Paid by and Monthly trend.
 - Expenses you didn't pay and aren't part of no longer show anywhere in the app.
 
+### Fixed
+- Amounts typed with a decimal comma are read correctly: "12,50" is now 12.50 instead of 1250.
+
 ## [0.1.0] - 2026-11-11
 
 First documented release.
