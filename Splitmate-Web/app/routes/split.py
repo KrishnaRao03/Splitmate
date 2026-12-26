@@ -817,7 +817,7 @@ def search_group_expenses(group_id):
     history_query = visible_history(ExpenseHistory.query.filter_by(group_id=group.id), current_user)
 
     if query_text:
-        history_query = history_query.filter(ExpenseHistory.description.ilike(f'%{query_text}%'))
+        history_query = history_query.filter(ExpenseHistory.description.icontains(query_text, autoescape=True))
 
     if category and category != 'all':
         history_query = history_query.filter(ExpenseHistory.category == category_for_group(group, category))
