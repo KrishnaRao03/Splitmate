@@ -1709,7 +1709,7 @@ def add_expense(group_id):
         category = (request.args.get('category') or '').strip()
         payer_id = request.args.get('payer_id', type=int)
         if search:
-            query = query.filter(Expense.description.ilike(f'%{search}%'))
+            query = query.filter(Expense.description.icontains(search, autoescape=True))
         if category:
             query = query.filter(Expense.category == split_routes.category_for_group(group, category))
         if payer_id:
@@ -1880,7 +1880,7 @@ def group_activity(group_id):
     max_amount = request.args.get('max_amount')
 
     if search:
-        history_query = history_query.filter(ExpenseHistory.description.ilike(f'%{search}%'))
+        history_query = history_query.filter(ExpenseHistory.description.icontains(search, autoescape=True))
     if category:
         history_query = history_query.filter(
             ExpenseHistory.category == split_routes.category_for_group(group, category)
@@ -1952,7 +1952,7 @@ def search_group_expenses(group_id):
     history_query = visible_history(ExpenseHistory.query.filter_by(group_id=group.id), request.mobile_user)
 
     if query_text:
-        history_query = history_query.filter(ExpenseHistory.description.ilike(f'%{query_text}%'))
+        history_query = history_query.filter(ExpenseHistory.description.icontains(query_text, autoescape=True))
 
     if category and category != 'all':
         history_query = history_query.filter(
