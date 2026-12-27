@@ -271,11 +271,13 @@ export function AddExpenseScreen({ navigation, route }: Props) {
       if (splitType === 'selected') {
         payload.split_user_ids = activeMembers.map(member => member.id);
       }
+      // Send the numbers the running total used, not the typed text: the server can't read "1,234.50".
+      const shares = Object.fromEntries(members.map(member => [member.id, (parseAmount(values[member.id] || '0') ?? 0).toFixed(2)]));
       if (splitType === 'exact') {
-        payload.exact_amounts = Object.fromEntries(members.map(member => [member.id, values[member.id] || '0']));
+        payload.exact_amounts = shares;
       }
       if (splitType === 'percentage') {
-        payload.percentages = Object.fromEntries(members.map(member => [member.id, values[member.id] || '0']));
+        payload.percentages = shares;
       }
 
       const receiptUpload = receipt ? {
