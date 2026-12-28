@@ -900,8 +900,8 @@ def get_group_analytics(group_id):
             if key in monthly_totals:
                 monthly_totals[key]['total'] += amount
 
-        payer_name = nicknames.get(item.paid_by_id) or (User.query.get(item.paid_by_id).name if item.paid_by_id else 'Unknown')
-        payer_totals[payer_name] = payer_totals.get(payer_name, Decimal('0.00')) + amount
+        # Keyed by id, not name, so two members with the same name stay separate.
+        payer_totals[item.paid_by_id] = payer_totals.get(item.paid_by_id, Decimal('0.00')) + amount
 
     category_rows = sorted(
         [{'category': key, 'total': float(value)} for key, value in category_totals.items()],
@@ -909,7 +909,10 @@ def get_group_analytics(group_id):
         reverse=True
     )
     payer_rows = sorted(
-        [{'name': key, 'total': float(value)} for key, value in payer_totals.items()],
+        [{
+            'name': nicknames.get(payer_id) or (User.query.get(payer_id).name if payer_id else 'Unknown'),
+            'total': float(value)
+        } for payer_id, value in payer_totals.items()],
         key=lambda row: row['total'],
         reverse=True
     )

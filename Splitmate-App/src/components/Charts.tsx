@@ -17,8 +17,8 @@ export function BarList({ rows, format, emptyLabel, dark = false }: { rows: BarR
   const max = Math.max(...rows.map(row => row.total), 0) || 1;
   return (
     <View style={styles.list}>
-      {rows.map(row => (
-        <View key={row.label} style={styles.barBlock}>
+      {rows.map((row, index) => (
+        <View key={index} style={styles.barBlock}>
           <View style={styles.rowBetween}>
             <Text style={[styles.barLabel, dark && { color: DARK.text }]} numberOfLines={1}>{row.label}</Text>
             <Text style={[styles.amount, dark && { color: DARK.amount }]}>{format(row.total)}</Text>

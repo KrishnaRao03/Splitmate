@@ -256,16 +256,14 @@ def _spending_insights(groups):
             if month_key in insight_months:
                 insight_months[month_key]['total'] += amount
 
-        payer_name = payer_names.get(item.paid_by_id, 'Unknown')
-        payer_totals[payer_name] = payer_totals.get(payer_name, 0.0) + amount
+        # Keyed by id, not name, so people or groups with the same name stay separate.
+        payer_totals[item.paid_by_id] = payer_totals.get(item.paid_by_id, 0.0) + amount
+        group_totals[item.group_id] = group_totals.get(item.group_id, 0.0) + amount
 
-        group_name = group_names.get(item.group_id, 'Unknown')
-        group_totals[group_name] = group_totals.get(group_name, 0.0) + amount
-
-    def insight_rows(totals, label_key):
+    def insight_rows(totals, label_key, names=None):
         rows = [
-            {label_key: label, 'total': total, 'percent': 0}
-            for label, total in totals.items()
+            {label_key: key if names is None else names.get(key, 'Unknown'), 'total': total, 'percent': 0}
+            for key, total in totals.items()
         ]
         rows.sort(key=lambda row: row['total'], reverse=True)
         max_total = max((row['total'] for row in rows), default=0)
@@ -275,7 +273,7 @@ def _spending_insights(groups):
         return rows
 
     category_rows = insight_rows(category_totals, 'category')
-    payer_rows = insight_rows(payer_totals, 'name')[:5]
+    payer_rows = insight_rows(payer_totals, 'name', payer_names)[:5]
     max_month_total = max((row['total'] for row in insight_months.values()), default=0)
     if max_month_total:
         for row in insight_months.values():
@@ -288,7 +286,7 @@ def _spending_insights(groups):
         'top_category': category_rows[0]['category'] if category_rows else 'None',
         'category_totals': category_rows,
         'payer_totals': payer_rows,
-        'group_totals': insight_rows(group_totals, 'name'),
+        'group_totals': insight_rows(group_totals, 'name', group_names),
         'average': insight_total / len(history_items) if history_items else 0.0,
         'monthly_totals': list(insight_months.values())
     }
