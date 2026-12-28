@@ -346,17 +346,20 @@ def analytics_for(group, user):
             if month_key in monthly_totals:
                 monthly_totals[month_key]['total'] += amount
 
-        payer = User.query.get(item.paid_by_id) if item.paid_by_id else None
-        payer_name = nicknames.get(item.paid_by_id) or (payer.name if payer else 'Unknown')
-        payer_totals[payer_name] = payer_totals.get(payer_name, Decimal('0.00')) + amount
+        # Keyed by id, not name, so two members with the same name stay separate.
+        payer_totals[item.paid_by_id] = payer_totals.get(item.paid_by_id, Decimal('0.00')) + amount
 
     category_rows = sorted(
         ({'category': label, 'total': float(value)} for label, value in category_totals.items()),
         key=lambda row: row['total'],
         reverse=True,
     )
+    payers = {payer_id: User.query.get(payer_id) for payer_id in payer_totals if payer_id}
     payer_rows = sorted(
-        ({'name': label, 'total': float(value)} for label, value in payer_totals.items()),
+        ({
+            'name': nicknames.get(payer_id) or (payers[payer_id].name if payers.get(payer_id) else 'Unknown'),
+            'total': float(value),
+        } for payer_id, value in payer_totals.items()),
         key=lambda row: row['total'],
         reverse=True,
     )
@@ -1144,10 +1147,9 @@ def dashboard():
         amount = float(item.amount or 0)
         category = split_routes.normalize_expense_category(item.category)
         category_totals[category] = category_totals.get(category, 0.0) + amount
-        payer_name = payer_names.get(item.paid_by_id, 'Unknown')
-        payer_totals[payer_name] = payer_totals.get(payer_name, 0.0) + amount
-        group_name = group_names.get(item.group_id, 'Unknown')
-        group_totals[group_name] = group_totals.get(group_name, 0.0) + amount
+        # Keyed by id, not name, so people or groups with the same name stay separate.
+        payer_totals[item.paid_by_id] = payer_totals.get(item.paid_by_id, 0.0) + amount
+        group_totals[item.group_id] = group_totals.get(item.group_id, 0.0) + amount
 
     category_rows = sorted(
         ({'category': label, 'total': total} for label, total in category_totals.items()),
@@ -1155,12 +1157,12 @@ def dashboard():
         reverse=True,
     )
     payer_rows = sorted(
-        ({'name': label, 'total': total} for label, total in payer_totals.items()),
+        ({'name': payer_names.get(payer_id, 'Unknown'), 'total': total} for payer_id, total in payer_totals.items()),
         key=lambda row: row['total'],
         reverse=True,
     )[:5]
     group_rows = sorted(
-        ({'name': label, 'total': round(total, 2)} for label, total in group_totals.items()),
+        ({'name': group_names.get(group_id, 'Unknown'), 'total': round(total, 2)} for group_id, total in group_totals.items()),
         key=lambda row: row['total'],
         reverse=True,
     )
