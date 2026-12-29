@@ -41,6 +41,7 @@ function GroupChooser({ onChoose }: { onChoose: (group: Group) => void }) {
   const load = useCallback(() => {
     api.groups().then(list => {
       setGroups(list);
+      setError(null);
       if (list.length === 1) {
         onChoose(list[0]);
       }
