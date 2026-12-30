@@ -143,7 +143,8 @@ def format_payment_amount(amount, group=None):
     return f'{payment_currency_code(group).upper()} {money_decimal(amount):.2f}'
 
 def safe_export_filename(value):
-    cleaned = ''.join(char if char.isalnum() else '_' for char in (value or 'group')).strip('_')
+    # Web headers only carry plain English letters; other scripts would make the download fail.
+    cleaned = ''.join(char if char.isascii() and char.isalnum() else '_' for char in (value or 'group')).strip('_')
     return cleaned or 'group'
 
 def is_allowed_receipt(filename):
