@@ -85,7 +85,8 @@ export function SplitScreen({ navigation }: Props) {
         groupName: detail.group.name,
         currentUserId: detail.current_user_id,
         categories: detail.expense_categories,
-        defaultSplit: detail.default_split
+        defaultSplit: detail.default_split,
+        currency: detail.group.currency
       });
     } catch (error) {
       notify('Could not open the expense form', error instanceof Error ? error.message : 'Try again.');
