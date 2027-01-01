@@ -303,7 +303,7 @@ def home():
     now = datetime.utcnow()
     month_start = datetime(now.year, now.month, 1)
 
-    monthly_spending = {}
+    monthly_spending = []
 
     # Build monthly totals. ExpenseHistory already holds a copy
     # of every active expense, so summing Expense too would double count.
@@ -313,7 +313,7 @@ def home():
             ExpenseHistory.date >= month_start
         ), current_user).scalar()
 
-        monthly_spending[group.name] = float(history_sum)
+        monthly_spending.append((group.name, float(history_sum)))
 
     # Totals owed/owes for current user (unchanged)
     total_owed_to_user = 0
