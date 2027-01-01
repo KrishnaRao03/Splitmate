@@ -31,7 +31,7 @@
         <div class="card-body">
             {% if monthly_spending %}
             <div class="spending-list">
-                {% for group_name, amount in monthly_spending.items() %}
+                {% for group_name, amount in monthly_spending %}
                 <div class="spending-item">
                     <span class="spending-group">{{ group_name }}</span>
                     <span class="spending-amount">{{ amount|money }}</span>
